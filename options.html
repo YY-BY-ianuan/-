@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>词镜 设置</title>
+  <style>
+    body {
+      background-color: #1C1C1E;
+      color: #F5F5F7;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      background: rgba(44, 44, 46, 0.8);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 30px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    h1 { font-size: 20px; margin-top: 0; margin-bottom: 24px; font-weight: 600; }
+    .form-group { margin-bottom: 20px; }
+    label { display: block; font-size: 13px; color: #8E8E93; margin-bottom: 8px; }
+    input[type="password"], input[type="text"] {
+      width: 100%; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px; color: #FFF; padding: 12px; font-size: 14px; box-sizing: border-box; outline: none; transition: border-color 0.2s;
+    }
+    input[type="password"]:focus, input[type="text"]:focus { border-color: #0A84FF; }
+    .btn-save {
+      background: #0A84FF; color: white; border: none; border-radius: 10px; padding: 12px;
+      width: 100%; font-size: 15px; font-weight: 500; cursor: pointer; margin-top: 10px; transition: background 0.2s;
+    }
+    .btn-save:hover { background: #007AFF; }
+    #status-message { text-align: center; margin-top: 16px; font-size: 13px; height: 18px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>词镜 Image Lens - 偏好设置</h1>
+    
+    <div class="form-group">
+      <label for="api-key-input">API Key (密钥)</label>
+      <input type="password" id="api-key-input" placeholder="请输入你的 API Key">
+    </div>
+
+    <div class="form-group">
+      <label for="model-select">识别图片模型名称</label>
+      <input type="text" id="model-select" placeholder="例如: gpt-4o 或 gemini-1.5-pro">
+    </div>
+
+    <div class="form-group">
+      <label for="api-url-input">API 接口地址 (留空则自动根据模型匹配官方地址)</label>
+      <input type="text" id="api-url-input" placeholder="例如: https://api.openai.com/v1/chat/completions">
+    </div>
+
+    <button id="save-settings" class="btn-save">保存设置</button>
+    <div id="status-message"></div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
